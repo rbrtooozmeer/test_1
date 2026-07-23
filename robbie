@@ -1,13 +1,26 @@
--- 1. Activeer de Python extensie in PostgreSQL (eenmalig nodig)
-CREATE EXTENSION IF NOT EXISTS plpython3u;
+from datetime import datetime
 
--- 2. Maak een Python functie aan in de database
-CREATE OR REPLACE FUNCTION demo_python_groet(naam TEXT)
-RETURNS TEXT AS $$
-    # Dit is gewone Python code die binnen PostgreSQL draait!
-    bericht = f"Hallo {naam}, deze boodschap is gegenereerd met Python in pgAdmin!"
-    return bericht
-$$ LANGUAGE plpython3u;
 
--- 3. Test de functie direct uit
-SELECT demo_python_groet('GitHub Gebruiker');
+def begroet_gebruiker(naam: str) -> str:
+    """Genereert een gepersonaliseerde groet."""
+    huidige_tijd = datetime.now().strftime("%H:%M:%S")
+    return f"Hallo {naam}! Dit script is succesvol uitgevoerd om {huidige_tijd}."
+
+
+def verwerk_data(getallen: list[int]) -> dict:
+    """Berekent wat basisstatistieken over een lijst met getallen."""
+    if not getallen:
+        return {"aantal": 0, "som": 0, "gemiddelde": 0}
+
+    return {
+        "aantal": len(getallen),
+        "som": sum(getallen),
+        "gemiddelde": sum(getallen) / len(getallen),
+    }
+
+
+if __name__ == "__main__":
+    # Dit gedeelte wordt uitgevoerd als je het script direct test
+    print(begroet_gebruiker("Airflow Gebruiker"))
+    data = [10, 20, 30, 40, 50]
+    print(f"Resultaat: {verwerk_data(data)}")
