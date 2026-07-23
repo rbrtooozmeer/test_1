@@ -1,0 +1,13 @@
+-- 1. Activeer de Python extensie in PostgreSQL (eenmalig nodig)
+CREATE EXTENSION IF NOT EXISTS plpython3u;
+
+-- 2. Maak een Python functie aan in de database
+CREATE OR REPLACE FUNCTION demo_python_groet(naam TEXT)
+RETURNS TEXT AS $$
+    # Dit is gewone Python code die binnen PostgreSQL draait!
+    bericht = f"Hallo {naam}, deze boodschap is gegenereerd met Python in pgAdmin!"
+    return bericht
+$$ LANGUAGE plpython3u;
+
+-- 3. Test de functie direct uit
+SELECT demo_python_groet('GitHub Gebruiker');
